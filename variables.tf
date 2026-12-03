@@ -37,10 +37,42 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.synapse_sql_pools : (
+        can(regex("^[^<>*%&:\\\\\\/?@-]{0,59}[^\\s.<>*%&:\\\\\\/?@-]$", v.name))
+      )
+    ])
+    error_message = "can contain only letters, numbers or underscore, The value must be between 1 and 60 characters long"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.synapse_sql_pools : (
         contains(["DW100c", "DW200c", "DW300c", "DW400c", "DW500c", "DW1000c", "DW1500c", "DW2000c", "DW2500c", "DW3000c", "DW5000c", "DW6000c", "DW7500c", "DW10000c", "DW15000c", "DW30000c"], v.sku_name)
       )
     ])
     error_message = "must be one of: DW100c, DW200c, DW300c, DW400c, DW500c, DW1000c, DW1500c, DW2000c, DW2500c, DW3000c, DW5000c, DW6000c, DW7500c, DW10000c, DW15000c, DW30000c"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.synapse_sql_pools : (
+        contains(["GRS", "LRS"], v.storage_account_type)
+      )
+    ])
+    error_message = "must be one of: GRS, LRS"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.synapse_sql_pools : (
+        v.create_mode == null || (contains(["Default", "Recovery", "PointInTimeRestore"], v.create_mode))
+      )
+    ])
+    error_message = "must be one of: Default, Recovery, PointInTimeRestore"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.synapse_sql_pools : (
+        v.collation == null || (can(regex("(^[A-Z]+)([A-Za-z0-9]+_)+((BIN|BIN2|CI_AI|CI_AI_KS|CI_AI_KS_WS|CI_AI_WS|CI_AS|CI_AS_KS|CI_AS_KS_WS|CS_AI|CS_AI_KS|CS_AI_KS_WS|CS_AI_WS|CS_AS|CS_AS_KS|CS_AS_KS_WS|CS_AS_WS)+)((_[A-Za-z0-9]+)+$)*", v.collation)))
+      )
+    ])
+    error_message = "This is not a valid collation."
   }
   validation {
     condition = alltrue([
@@ -50,6 +82,6 @@ EOT
     ])
     error_message = "[from tags.Validate: invalid when len(value) > 50]"
   }
-  # Note: 12 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 7 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
