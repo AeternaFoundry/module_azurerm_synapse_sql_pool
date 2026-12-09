@@ -16,6 +16,11 @@ Optional:
     - restore (block):
         - point_in_time (required)
         - source_database_id (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -32,6 +37,12 @@ EOT
     restore = optional(object({
       point_in_time      = string
       source_database_id = string
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
     }))
   }))
   validation {

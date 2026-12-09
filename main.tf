@@ -19,5 +19,15 @@ resource "azurerm_synapse_sql_pool" "synapse_sql_pools" {
       source_database_id = restore.value.source_database_id
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
