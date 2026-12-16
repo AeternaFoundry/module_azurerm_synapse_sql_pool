@@ -59,7 +59,7 @@ EOT
         contains(["DW100c", "DW200c", "DW300c", "DW400c", "DW500c", "DW1000c", "DW1500c", "DW2000c", "DW2500c", "DW3000c", "DW5000c", "DW6000c", "DW7500c", "DW10000c", "DW15000c", "DW30000c"], v.sku_name)
       )
     ])
-    error_message = "must be one of: DW100c, DW200c, DW300c, DW400c, DW500c, DW1000c, DW1500c, DW2000c, DW2500c, DW3000c, DW5000c, DW6000c, DW7500c, DW10000c, DW15000c, DW30000c"
+    error_message = "must be one of: \"DW100c\", \"DW200c\", \"DW300c\", \"DW400c\", \"DW500c\", \"DW1000c\", \"DW1500c\", \"DW2000c\", \"DW2500c\", \"DW3000c\", \"DW5000c\", \"DW6000c\", \"DW7500c\", \"DW10000c\", \"DW15000c\", \"DW30000c\""
   }
   validation {
     condition = alltrue([
@@ -67,7 +67,7 @@ EOT
         contains(["GRS", "LRS"], v.storage_account_type)
       )
     ])
-    error_message = "must be one of: GRS, LRS"
+    error_message = "must be one of: \"GRS\", \"LRS\""
   }
   validation {
     condition = alltrue([
@@ -75,7 +75,7 @@ EOT
         v.create_mode == null || (contains(["Default", "Recovery", "PointInTimeRestore"], v.create_mode))
       )
     ])
-    error_message = "must be one of: Default, Recovery, PointInTimeRestore"
+    error_message = "must be one of: \"Default\", \"Recovery\", \"PointInTimeRestore\""
   }
   validation {
     condition = alltrue([
